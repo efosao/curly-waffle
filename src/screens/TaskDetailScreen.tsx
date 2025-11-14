@@ -147,7 +147,7 @@ const TaskDetailScreen = () => {
               description: editedTask.description,
               priority: editedTask.priority as TaskPriority
             })
-            setIsEditing(false)
+            navigation.pop();
           }}>
           <Text style={styles.buttonText}>Save</Text>
         </TouchableOpacity> : <TouchableOpacity
@@ -165,7 +165,7 @@ const TaskDetailScreen = () => {
                   style: "destructive",
                   onPress: async () => {
                     taskId ? await deleteTask(taskId) : null;
-                    navigation.pop(1)
+                    navigation.pop()
                   }
                 }
               ]
