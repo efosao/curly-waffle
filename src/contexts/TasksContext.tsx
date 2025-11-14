@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Task } from '../types';
+import { v4 as uuidv4 } from 'uuid'
 
 interface TasksContextType {
   tasks: Task[];
@@ -41,7 +42,7 @@ export const TasksProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     // Implementation needed
     const newTask: Task = {
       ...task,
-      id: Date.now().toString(),
+      id: uuidv4(),
       completed: false,
       createdAt: new Date().toISOString(),
     };
@@ -50,9 +51,7 @@ export const TasksProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     return newTask;
   };
 
-  // TODO: Implement updateTask
   const updateTask = async (id: string, updates: Partial<Task>) => {
-    // Implementation needed
     const updatedTask = tasks.find(t => t.id === id);
     if (updatedTask) {
       const updatedTaskData = { ...updatedTask, ...updates };
@@ -62,14 +61,12 @@ export const TasksProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     }
   };
 
-  // TODO: Implement deleteTask
   const deleteTask = async (id: string) => {
     const newTasks = tasks.filter(t => t.id !== id);
     setTasks(newTasks);
     await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(newTasks));
   };
 
-  // TODO: Implement toggleTaskComplete
   const toggleTaskComplete = async (id: string) => {
     const updatedTask = tasks.find(t => t.id === id);
     if (updatedTask) {
