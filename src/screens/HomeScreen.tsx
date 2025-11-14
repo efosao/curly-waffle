@@ -30,7 +30,14 @@ const HomeScreen = () => {
   const [showAddTask, setShowAddTask] = useState(false);
 
   // TODO: Implement filtering - filter tasks based on searchQuery
-  let filteredTasks = tasks;
+  let filteredTasks = searchQuery ? tasks.filter(t => {
+    const title = t.title.toLowerCase();
+    const desc = t.description?.toLowerCase() || "";
+    const query = searchQuery.toLowerCase();
+    if (title.includes(query)) return true;
+    if (desc.includes(query)) return true;
+    return false;
+  }): tasks;
 
   // TODO: Implement sorting - sort tasks by priority (high -> medium -> low) and then by dueDate
   filteredTasks = filteredTasks.sort((a, b) => {
