@@ -38,13 +38,8 @@ const HomeScreen = () => {
   });
 
   const handleAddTask = async () => {
-    // TODO: Implement add task functionality
-    // Should show an input form or use Alert.prompt
-    // Create a task with default values (priority: 'medium', completed: false)
-
-    let task:Task|undefined = undefined
     Alert.prompt("Add Task", undefined, async inputText => {
-      task = await addTask({
+      await addTask({
         title: inputText,
         description: '',
         dueDate: undefined,
@@ -52,18 +47,6 @@ const HomeScreen = () => {
         priority: 'medium'
       })
     })
-
-    console.log({ task })
-
-    // const newTask = await addTask({
-    //   title: '',
-    //   description: '',
-    //   priority: 'medium',
-    //   completed: false,
-    // });
-    // console.log('newTask', newTask);
-
-    // navigation.navigate('TaskDetail', { taskId: newTask.id });
   };
 
   const handleTaskPress = (task: Task) => {
