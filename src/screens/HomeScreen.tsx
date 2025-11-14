@@ -36,7 +36,7 @@ const HomeScreen = () => {
     if (title.includes(query)) return true;
     if (desc.includes(query)) return true;
     return false;
-  }): tasks;
+  }) : tasks;
 
   // TODO: Implement sorting - sort tasks by priority (high -> medium -> low) and then by dueDate
   filteredTasks = filteredTasks.sort((a, b) => {
