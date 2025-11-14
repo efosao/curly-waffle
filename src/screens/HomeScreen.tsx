@@ -5,8 +5,7 @@ import {
   FlatList,
   TouchableOpacity,
   StyleSheet,
-  TextInput,
-  Platform,
+  TextInput
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -27,7 +26,7 @@ const HomeScreen = () => {
   const { tasks, addTask, toggleTaskComplete, deleteTask, loading } =
     useTasks();
   const [searchQuery, setSearchQuery] = useState('');
-  const [showAddTask, setShowAddTask] = useState(false);
+  // const [showAddTask, setShowAddTask] = useState(false); // Could have been utlized to get around Alert issue.
 
   // TODO: Implement filtering - filter tasks based on searchQuery
   let filteredTasks = searchQuery ? tasks.filter(t => {
